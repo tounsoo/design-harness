@@ -2,6 +2,12 @@
 
 design-harness is a browser-only web app for prototyping product UI with an agent, inside guardrails. It has the core library, `packages/core`, and the web app, `apps/web`: the shell, the canvas, a code view, and the agent chat on the person's own Anthropic API key.
 
+## How work happens
+
+- Shared rules live in Ben's home repo, [tounsoo/home](https://github.com/tounsoo/home) (private). Use `/agent/repos/home` when that directory exists. Otherwise use `~/repos/home`, cloning `https://github.com/tounsoo/home.git` there when it is missing. When neither directory is available, read the same files with `gh` or the GitHub MCP tools (owner `tounsoo`, repo `home`, branch `main`). Read home's `AGENTS.md`, `standards/git.md`, `standards/pull-requests.md` and `playbooks/` before opening or driving a pull request. A fact in this file overrides home.
+- Matt Pocock's skills (mattpocock-skills) are the workflow skills, always called with the `mattpocock-skills:` prefix: `mattpocock-skills:tdd`, `mattpocock-skills:diagnosing-bugs`, `mattpocock-skills:code-review`, `mattpocock-skills:pr`, `mattpocock-skills:prototype`, `mattpocock-skills:codebase-design`, `mattpocock-skills:grilling`, `mattpocock-skills:domain-modeling` and `mattpocock-skills:research`. Claude Code also has a built-in `code-review`, so always write the prefix on `mattpocock-skills:code-review`. Ben or Mike types the rest as `/mattpocock-skills:<name>`: `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `retro`, `implement`, `implement-spec`, `triage`, `setup-matt-pocock-skills` and `grill-me`. A thread does not invoke them. The verify skill is this repo's own `.claude/skills/verify/`.
+- Where the `mattpocock-skills` plugin is installed, use it. Where it is missing, as in a Claude Code cloud session on a blank machine, find home as the first point says and treat `mattpocock-skills:<name>` as `.claude/skills/<name>/SKILL.md` on home's `main`: load that file and follow it. A missing plugin is no reason to skip a skill or the work.
+
 ## Set up
 
 Node 22. `npm ci` from the root installs every workspace (`packages/*`, `apps/*`). `.npmrc` sets `legacy-peer-deps`.
