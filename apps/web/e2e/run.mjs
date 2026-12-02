@@ -241,7 +241,7 @@ test("a nested deep link boots the app, with its scripts and packages from the a
   await measured(page, 1);
   const loaded = await page.evaluate(() => ({
     scripts: [...document.querySelectorAll("script[src]")].map((script) => new URL(script.src).pathname),
-    vendor: performance.getEntriesByType("resource").map((entry) => new URL(entry.name).pathname).filter((path) => path.includes("/vendor/")),
+    vendor: window.performance.getEntriesByType("resource").map((entry) => new URL(entry.name).pathname).filter((path) => path.includes("/vendor/")),
   }));
   assert.ok(loaded.scripts.length > 0 && loaded.scripts.every((path) => path.startsWith("/assets/")), `scripts load from /assets/: ${loaded.scripts.join(", ")}`);
   assert.ok(loaded.vendor.length > 0 && loaded.vendor.every((path) => path.startsWith("/vendor/")), `packages load from /vendor/: ${loaded.vendor.join(", ")}`);
