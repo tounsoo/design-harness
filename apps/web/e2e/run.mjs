@@ -235,6 +235,20 @@ test("the seeded Nook project renders every frame", async ({ browser, base }) =>
   assert.deepEqual(errors, []);
 });
 
+test("a nested deep link boots the app, with its scripts and packages from the app's root", async ({ browser, base }) => {
+  // The server answers every path with the app (Cloudflare's single-page-application handling, Vite's preview).
+  const { page, errors } = await openApp(browser, `${base}projects/nook/booking`);
+  await measured(page, 1);
+  const loaded = await page.evaluate(() => ({
+    scripts: [...document.querySelectorAll("script[src]")].map((script) => new URL(script.src).pathname),
+    vendor: performance.getEntriesByType("resource").map((entry) => new URL(entry.name).pathname).filter((path) => path.includes("/vendor/")),
+  }));
+  assert.ok(loaded.scripts.length > 0 && loaded.scripts.every((path) => path.startsWith("/assets/")), `scripts load from /assets/: ${loaded.scripts.join(", ")}`);
+  assert.ok(loaded.vendor.length > 0 && loaded.vendor.every((path) => path.startsWith("/vendor/")), `packages load from /vendor/: ${loaded.vendor.join(", ")}`);
+  assert.equal(await page.getByTestId("report-status").textContent(), "pass");
+  assert.deepEqual(errors, []);
+});
+
 test("the legal prototype passes every rule, the rendered rules included", async ({ browser, base }) => {
   const { page } = await openApp(browser, base);
   await measured(page, 1);

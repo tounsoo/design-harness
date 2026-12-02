@@ -98,6 +98,15 @@ export type VendorManifest = { readonly packages: Readonly<Record<string, { read
 type Fetch = (url: string) => Promise<{ ok: boolean; status: number; text(): Promise<string> }>;
 
 /**
+ * The app's `vendor/` folder: under the app's base path (Vite's `BASE_URL`),
+ * not under the page's own path, so a deep link such as /projects/nook/booking
+ * loads the same packages as the app's root.
+ */
+export function vendorBase(appBase: string, pageUrl: string): string {
+  return new URL(`${appBase}vendor/`, pageUrl).href;
+}
+
+/**
  * The packages installed in node_modules, served from `base` (the app's
  * `vendor/` folder). Modules are sent to the frame as code, which it loads
  * from blob URLs, so the frame never fetches from the app's origin.

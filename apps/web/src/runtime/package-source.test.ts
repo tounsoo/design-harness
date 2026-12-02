@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { nook } from "../../../../packages/core/examples/nook/project";
 import type { ComponentLibrary } from "@design-harness/core";
-import { esmShPackageSource, localPackageSource, resolvePackages, type VendorManifest } from "./package-source";
+import { esmShPackageSource, localPackageSource, resolvePackages, vendorBase, type VendorManifest } from "./package-source";
 
 const manifest: VendorManifest = {
   packages: {
@@ -73,6 +73,14 @@ describe("the local package source", () => {
     await expect(resolvePackages({ ...nook.library, package: "@acme/ui" }, source)).rejects.toThrow("has @acme/ui 2.0.0, but the project asks for 0.11.3");
     await expect(resolvePackages({ ...nook.library, package: "@other/ui" }, source)).rejects.toThrow("has no @other/ui");
     await expect(source.module("@tounsoo/todae/stack", { package: "@tounsoo/todae", version: "0.11.3" })).rejects.toThrow("serves only @tounsoo/todae of @tounsoo/todae");
+  });
+});
+
+describe("where the local package source finds the vendor folder", () => {
+  it("is the app's own vendor folder, whatever path the page was opened at", () => {
+    expect(vendorBase("/", "https://harness.example/")).toBe("https://harness.example/vendor/");
+    expect(vendorBase("/", "https://harness.example/projects/nook/booking")).toBe("https://harness.example/vendor/");
+    expect(vendorBase("/", "https://harness.example/projects/nook/booking/?packages=local")).toBe("https://harness.example/vendor/");
   });
 });
 
