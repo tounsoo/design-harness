@@ -54,7 +54,7 @@ function frameRuntime(): Plugin {
 }
 
 export default defineConfig({
-  base: "./",
+  base: "/",
   plugins: [frameRuntime()],
   esbuild: { jsx: "automatic" },
   // The check worker is a module worker (src/runtime/check-worker.ts), split into chunks like the app.

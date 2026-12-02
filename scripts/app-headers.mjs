@@ -1,5 +1,6 @@
-// The headers every response of the app carries, in production (scripts/vercel-output.mjs)
-// and in the end-to-end tests' preview server (apps/web/e2e/run.mjs), so the tests run under them.
+// The headers every response of the app carries, in production (scripts/vercel-output.mjs, and
+// scripts/cloudflare-headers.mjs for the Cloudflare Worker) and in the end-to-end tests' preview
+// server (apps/web/e2e/run.mjs), so the tests run under them.
 //
 // The Content-Security-Policy limits the requests a script on the page that holds the API
 // key and the docs servers' tokens can make with fetch, XHR, WebSocket, EventSource or a
@@ -21,4 +22,11 @@ export const APP_HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
   "X-Frame-Options": "DENY",
+};
+
+// Vite names the files under /assets/ by content hash, so they never change.
+// scripts/vercel-output.mjs still writes this value itself until the move to Cloudflare;
+// scripts/cloudflare-headers.test.mjs fails if the two disagree.
+export const ASSET_CACHE_HEADERS = {
+  "Cache-Control": "public, max-age=31536000, immutable",
 };
