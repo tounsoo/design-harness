@@ -17,7 +17,11 @@
     "bundle:core": "npm run bundle --workspace @design-harness/core",
     "dev": "npm run dev --workspace @design-harness/web",
     "build": "npm run build --workspace @design-harness/web",
-    "e2e": "npm run e2e --workspace @design-harness/web"
+    "e2e": "npm run e2e --workspace @design-harness/web",
+    "cf:assets": "node scripts/cloudflare-output.mjs apps/web/dist .cloudflare/assets",
+    "cf:dev": "npm run build && npm run cf:assets && wrangler dev",
+    "cf:deploy": "npm run build && npm run cf:assets && wrangler deploy",
+    "cf:preview": "npm run build && npm run cf:assets && wrangler preview"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -29,6 +33,7 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.46.3",
     "vite": "~7.3.8",
-    "vitest": "~4.1.12"
+    "vitest": "~4.1.12",
+    "wrangler": "4.170.0"
   }
 }
