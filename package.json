@@ -19,9 +19,10 @@
     "build": "npm run build --workspace @design-harness/web",
     "e2e": "npm run e2e --workspace @design-harness/web",
     "cf:assets": "node scripts/cloudflare-output.mjs apps/web/dist .cloudflare/assets",
-    "cf:dev": "npm run build && npm run cf:assets && wrangler dev",
-    "cf:deploy": "npm run build && npm run cf:assets && wrangler deploy",
-    "cf:preview": "npm run build && npm run cf:assets && wrangler preview"
+    "cf:build": "npm run build && npm run cf:assets",
+    "cf:dev": "npm run cf:build && wrangler dev",
+    "cf:deploy": "npm run cf:build && wrangler deploy",
+    "cf:preview": "npm run cf:build && wrangler preview"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

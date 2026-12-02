@@ -8,6 +8,13 @@ export const HEADER_RULES = [
   { path: "/assets/*", headers: ASSET_CACHE_HEADERS },
 ];
 
+// Each rule is its path, then one indented "Name: value" line per header, then a blank line.
 export function headersFile() {
-  return HEADER_RULES.map(({ path, headers }) => [path, ...Object.entries(headers).map(([name, value]) => `  ${name}: ${value}`), ""].join("\n")).join("\n");
+  const lines = [];
+  for (const { path, headers } of HEADER_RULES) {
+    lines.push(path);
+    for (const [name, value] of Object.entries(headers)) lines.push(`  ${name}: ${value}`);
+    lines.push("");
+  }
+  return lines.join("\n");
 }
