@@ -20,7 +20,7 @@ export default tseslint.config(
   },
   {
     files: ["**/scripts/**/*.mjs", "apps/web/e2e/**/*.mjs"],
-    languageOptions: { globals: { console: "readonly", process: "readonly", setTimeout: "readonly", clearTimeout: "readonly", URL: "readonly", Headers: "readonly", Response: "readonly", ReadableStream: "readonly", TextEncoder: "readonly" } },
+    languageOptions: { globals: { console: "readonly", process: "readonly", setTimeout: "readonly", clearTimeout: "readonly", URL: "readonly", Headers: "readonly", Response: "readonly", ReadableStream: "readonly", TextEncoder: "readonly", fetch: "readonly", AbortSignal: "readonly" } },
   },
   {
     // End-to-end tests also pass functions to the browser, which run with its globals.
