@@ -1,6 +1,7 @@
-// The Cloudflare Worker that serves the built app, beside Vercel until the move to Cloudflare.
-// It has no script: static assets and their _headers file are all it serves.
-// scripts/cloudflare-output.mjs fills .cloudflare/assets from the built app (apps/web/dist).
+// The Cloudflare Worker that serves the built app. It has no script: static assets and their _headers
+// file are all it serves. Workers Builds (Cloudflare's Git integration) builds it with `npm run cf:build`,
+// which builds the app and has scripts/cloudflare-output.mjs fill .cloudflare/assets from apps/web/dist,
+// then runs `npx wrangler deploy` for main and `npx wrangler preview` for every other branch.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "design-harness",
@@ -10,7 +11,7 @@
     // A path that is no file, such as a deep link, gets index.html with a 200.
     "not_found_handling": "single-page-application"
   },
-  // Production and previews are on workers.dev; the Worker has no custom domain.
+  // Production and previews are on workers.dev, previews behind Cloudflare Access; the Worker has no custom domain.
   "workers_dev": true,
   "preview_urls": true,
   // wrangler preview (Worker Previews) needs this block, even empty.

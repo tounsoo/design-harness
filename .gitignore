@@ -5,6 +5,5 @@ coverage/
 *.log
 .DS_Store
 apps/web/public/vendor/
-.vercel/
 .cloudflare/
 .wrangler/
