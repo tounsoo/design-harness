@@ -1,6 +1,6 @@
 // Turns the built app into the static assets the Cloudflare Worker serves (wrangler.jsonc), with
-// their headers in a _headers file, so Cloudflare serves what CI built and tested and never builds
-// anything itself. The built app is copied, not changed: the end-to-end tests' copy stays as it was.
+// their headers in a _headers file. Workers Builds runs it as the second half of `npm run cf:build`,
+// before `wrangler deploy` or `wrangler preview`. The built app is copied, not changed.
 // Usage: node scripts/cloudflare-output.mjs <built app dir> <output dir>
 import { cpSync, existsSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

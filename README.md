@@ -38,4 +38,12 @@ Everything runs in the browser: `npm run build` is a static site, and projects s
 
 ## Deploy
 
-CI builds the app, tests that build end to end, and deploys it to Vercel as prebuilt output. A draft pull request skips the preview deploy. Marking a pull request ready, or pushing to a ready pull request, deploys a preview, and a push to `main` deploys production. Vercel never builds. `AGENTS.md` says how.
+The app is the `design-harness` Cloudflare Worker (`wrangler.jsonc`): static assets and their headers, no script. Workers Builds, Cloudflare's Git integration, builds and deploys it, and GitHub Actions deploys nothing. Its settings live in Cloudflare's dashboard:
+
+- Production branch `main`, root directory `/`, automatic builds and branch previews on, build cache on.
+- Build command `npm run cf:build`: it builds the app and fills `.cloudflare/assets` from `apps/web/dist` (`scripts/cloudflare-output.mjs`).
+- Deploy command `npx wrangler deploy` for `main`, and `npx wrangler preview` for every other branch. `npx wrangler` runs the Wrangler `package.json` pins (4.170.0; branch previews need 4.135.0 or later).
+
+A push to `main` deploys production at `https://design-harness.tounsoo.workers.dev`. A push to any other branch builds a Preview named after the branch, at `https://<preview name>-design-harness.tounsoo.workers.dev`, behind Cloudflare Access. Workers Builds reports each build as the check run `Workers Builds: design-harness` on the commit, and deletes a branch's Preview when its pull request closes and the branch is deleted. It posts no pull request comment, so CI's `cloudflare-preview-comment` job (`.github/scripts/workers-preview.mjs`) waits for that check run on a ready pull request from this repository and posts the Preview's link, or says the build failed or is late. Workers Builds builds drafts too; their comment comes when they are marked ready.
+
+The Worker serves a build Cloudflare made, not the one CI's `e2e` job tested; both build the app from the same lockfile. `npm run cf:dev` serves the Worker locally with `wrangler dev`.
